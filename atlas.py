@@ -26,3 +26,17 @@ print("PASS: default unfinished")
 
 assert select_tasks([]) == []
 print("PASS: empty input")
+
+# Review follow-up: explicit all mode
+assert titles(select_tasks(TASKS, "all")) == [
+    "Read brief", "Write plan", "Ask reviewer"
+], "all view must retain completed tasks"
+print("PASS: explicit all")
+
+# Review follow-up: input preservation
+before = [task.copy() for task in TASKS]
+select_tasks(TASKS)
+assert TASKS == before, "selection must preserve stored records"
+print("PASS: input preserved")
+
+print("REVIEW FOLLOW-UP: 4 checks passed")
